@@ -121,9 +121,23 @@ h2 svg{width:30px;height:30px;--petal:#c4b0f2;--heart:#fbe6ad}
 .sec > .size{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1rem}
 .size span{padding:.5rem .9rem;border-radius:12px;background:#e4f4ed;font-weight:800;font-size:.95rem;color:var(--ink)}
 .size b{font-weight:1000}
-.rail{display:flex;gap:.8rem;margin:1.2rem -1.25rem 0;padding:.25rem 1.25rem 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1.25rem;overscroll-behavior-x:contain;scrollbar-width:none;text-align:left}
-.rail::-webkit-scrollbar{display:none}
+.rail-wrap{position:relative;margin:1.2rem -1.25rem 0}
+.rail{display:flex;gap:.8rem;padding:.25rem 1.25rem 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1.25rem;overscroll-behavior-x:contain;text-align:left;
+  scrollbar-width:thin;scrollbar-color:#c4b0f2 #efe8ff}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-track{background:#efe8ff;border-radius:8px;margin-inline:1.25rem}
+.rail::-webkit-scrollbar-thumb{background:#c4b0f2;border-radius:8px}
+/* setas para quem usa mouse: avançam um pedaço do carrossel */
+.arrow{position:absolute;top:calc(50% - 2.4rem);z-index:2;display:none;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  color:#fff;background:var(--lilac);box-shadow:0 0 0 3px #fffaf3,0 8px 14px -6px rgba(47,29,82,.6);transition:transform 160ms var(--ease-out),opacity 160ms ease-out}
+.arrow svg{width:22px;height:22px}
+.arrow.prev{left:.35rem}.arrow.prev svg{transform:scaleX(-1)}
+.arrow.next{right:.35rem}
+.arrow:active{transform:scale(.94)}
+.arrow:disabled{opacity:0;pointer-events:none}
+@media (pointer:fine){.arrow{display:grid}}
 .rail li{flex:0 0 min(56vw,200px);scroll-snap-align:start;border-radius:16px;background:#fff;padding:6px 6px 12px;box-shadow:0 0 0 1.5px rgba(108,76,194,.14),0 10px 16px -12px rgba(47,29,82,.45)}
+.rail li{scroll-snap-align:start}
 .rail img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:11px;background:#efe7fb}
 .rail span{display:block;padding:.55rem .3rem 0;font-weight:900;font-size:.95rem;line-height:1.25}
 .sec > .swipe{margin-top:0;font-weight:800;font-size:.88rem;color:#8b7bab}
@@ -135,12 +149,6 @@ h2 svg{width:30px;height:30px;--petal:#c4b0f2;--heart:#fbe6ad}
 @media (hover:hover) and (pointer:fine){
   .btn:not(.primary):hover{box-shadow:inset 0 0 0 2px rgba(108,76,194,.55)}
 }
-/* com mouse (computador) não há como arrastar o carrossel: os presentes viram uma grade, todos visíveis */
-@media (pointer:fine), (min-width:640px){
-  .rail{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem .8rem;margin:1.2rem 0 0;padding:.25rem 0 0;overflow:visible}
-  .sec > .swipe{display:none}
-}
-@media (min-width:640px){.rail{grid-template-columns:repeat(3,1fr)}}
 /* movimento reduzido: sem deslocamento, só opacidade */
 @media (prefers-reduced-motion:reduce){
   .seal svg{animation:none}
@@ -172,6 +180,7 @@ h2 svg{width:30px;height:30px;--petal:#c4b0f2;--heart:#fbe6ad}
     <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z" fill="currentColor" stroke-width="1"/></g></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   </defs>
 </svg>
 
@@ -221,7 +230,11 @@ h2 svg{width:30px;height:30px;--petal:#c4b0f2;--heart:#fbe6ad}
         <h2 id="h-presentes"><svg viewBox="0 0 100 100" aria-hidden="true" style="--petal:#f3a9d0"><use href="#flor"/></svg>Presentes</h2>
         <p>Sua presença já é o melhor presente. Se quiser trazer um mimo, fique à vontade para escolher. Vou complementar aqui com algumas ideias.</p>
         <p class="size" role="note"><span>Roupas <b>7 ou 8 anos</b></span><span>Calçados <b>nº 31</b></span></p>
-        <ul class="rail" id="presentes" aria-label="Ideias de presente"></ul>
+        <div class="rail-wrap">
+          <button class="arrow prev" type="button" aria-label="Ver presentes anteriores" disabled><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+          <ul class="rail" id="presentes" aria-label="Ideias de presente"></ul>
+          <button class="arrow next" type="button" aria-label="Ver mais presentes"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+        </div>
         <p class="swipe" id="swipe">Deslize para ver todas as ideias →</p>
       </section>
 
@@ -271,7 +284,23 @@ const PRESENTES = [
   const lista = [...PRESENTES.filter(p => p.primeiro), ...resto];
   document.getElementById("presentes").innerHTML = lista.map((p, i) =>
     `<li><img src="${esc(p.foto)}" alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async" width="640" height="853"><span>${esc(p.nome)}</span></li>`).join("");
-  document.getElementById("swipe").textContent = `Deslize para ver as ${lista.length} ideias →`;
+  const mouse = matchMedia("(pointer: fine)").matches;
+  document.getElementById("swipe").textContent = mouse
+    ? `Use as setas ou a barra para ver as ${lista.length} ideias`
+    : `Deslize para ver as ${lista.length} ideias →`;
+
+  /* --- setas do carrossel: avançam cerca de dois cartões; somem nas pontas --- */
+  const rail = document.getElementById("presentes");
+  const prev = document.querySelector(".arrow.prev"), next = document.querySelector(".arrow.next");
+  const passo = () => (rail.querySelector("li")?.offsetWidth || 200) * 2 + 12;
+  const pontas = () => {
+    prev.disabled = rail.scrollLeft < 4;
+    next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4;
+  };
+  prev.addEventListener("click", () => rail.scrollBy({ left: -passo(), behavior: reduce ? "auto" : "smooth" }));
+  next.addEventListener("click", () => rail.scrollBy({ left: passo(), behavior: reduce ? "auto" : "smooth" }));
+  rail.addEventListener("scroll", pontas, { passive: true });
+  addEventListener("resize", pontas);
 
   /* --- contagem --- */
   const cd = document.getElementById("countdown");
@@ -308,6 +337,7 @@ const PRESENTES = [
   const abrir = () => {
     wrap.classList.add("is-open");
     scrollTo(0, 0);
+    requestAnimationFrame(pontas);
     wrap.querySelector("h1").focus({ preventScroll: true });
   };
   document.getElementById("seal").addEventListener("click", () => {

@@ -21,7 +21,7 @@ Online invitation for Bianca Mariah's 6th birthday. Success: a guest knows date,
 ## Capabilities and Constraints
 
 - Party: Bianca Mariah, 6 anos. Wednesday, 6 January 2027, 19h30 (moved from Thursday 7 January at the user's request). D'talia Pizzaria, 102 Norte, Palmas-TO. Map link supplied by the user.
-- RSVP via WhatsApp button straight to the host's number (set in index.html). The guest picks how many adults and children are coming, and the chat opens with a ready-made confirmation message carrying those numbers (user's decision, replacing the earlier blank chat).
+- RSVP via WhatsApp button straight to the host's number (set in index.html). The chat opens with a ready-made confirmation message ending in "Adultos:__" and "Crianças:__" for the guest to fill in (user's decision, replacing the earlier blank chat).
 - Gift list: photo + short description only, no store links (user's decision). Only one outfit (conjunto) in the list. Sizes: clothes 7 or 8 anos; shoes 31.
 - More suggestions with photo and title will come from the user; the intro says the list will be complemented.
 - Gift order is shuffled on every visit, except "Tênis infantil de rodinha", which always comes first (user's decision).

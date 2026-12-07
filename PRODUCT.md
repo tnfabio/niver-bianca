@@ -16,7 +16,7 @@ Family and friends of Bianca Mariah (and their parents) who receive the link, al
 
 ## Product Purpose
 
-Online invitation for Bianca Mariah's 6th birthday. Success: a guest knows date, time and place within seconds, reaches the map in one tap, confirms via WhatsApp, and can open any suggested gift's store page.
+Online invitation for Bianca Mariah's 6th birthday. Success: a guest knows date, time and place within seconds, reaches the map in one tap, confirms via WhatsApp, and sees gift ideas with photos and the sizes.
 
 ## Capabilities and Constraints
 

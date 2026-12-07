@@ -20,13 +20,13 @@ Online invitation for Bianca Mariah's 6th birthday. Success: a guest knows date,
 
 ## Capabilities and Constraints
 
-- Party: Bianca Mariah, 6 anos. Thursday, 7 January 2027 (user wrote "07/01"; read as dd/mm), 19h30. D'talia Pizzaria, 102 Norte, Palmas-TO. Map link supplied by the user.
-- RSVP via WhatsApp button straight to the host's number (set in index.html), opening a blank chat: no prefilled message (user's decision).
+- Party: Bianca Mariah, 6 anos. Wednesday, 6 January 2027, 19h30 (moved from Thursday 7 January at the user's request). D'talia Pizzaria, 102 Norte, Palmas-TO. Map link supplied by the user.
+- RSVP via WhatsApp button straight to the host's number (set in index.html). The guest picks how many adults and children are coming, and the chat opens with a ready-made confirmation message carrying those numbers (user's decision, replacing the earlier blank chat).
 - Gift list: photo + short description only, no store links (user's decision). Only one outfit (conjunto) in the list. Sizes: clothes 7 or 8 anos; shoes 31.
 - More suggestions with photo and title will come from the user; the intro says the list will be complemented.
 - Gift order is shuffled on every visit, except "Tênis infantil de rodinha", which always comes first (user's decision).
 - The page does not say "festa das fadas" anywhere (user's decision); the fairy look stays only in the visuals.
-- Chosen layout (Dec 2026): "Envelope". The invite opens as a closed lilac envelope; tapping the flower seal opens the letter. The menu sentence stays, without icon chips.
+- Chosen layout (Dec 2026): "Envelope". The invite opens as a closed lilac envelope; tapping the flower seal opens the letter. The invite no longer mentions the food, drinks, playground or who pays for them (user's decision).
 
 ## Brand Commitments
 

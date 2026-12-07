@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bianca Mariah faz 6 anos · Convite</title>
-<meta name="description" content="Você está convidado para o aniversário de 6 anos da Bianca Mariah: quinta-feira, 7 de janeiro, às 19h30, na D'talia Pizzaria, 102 Norte, Palmas.">
+<meta name="description" content="Você está convidado para o aniversário de 6 anos da Bianca Mariah: quarta-feira, 6 de janeiro, às 19h30, na D'talia Pizzaria, 102 Norte, Palmas.">
 <meta property="og:title" content="Bianca Mariah faz 6 anos ✨">
-<meta property="og:description" content="Quinta, 7 de janeiro · 19h30 · D'talia Pizzaria, 102 Norte">
+<meta property="og:description" content="Quarta, 6 de janeiro · 19h30 · D'talia Pizzaria, 102 Norte">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://niver-bianca.netlify.app/">
@@ -109,6 +109,15 @@ h1 span + span{margin-top:-.2em}
 .ticket .v small{display:block;font-weight:800;font-size:.95rem;color:var(--ink2)}
 .cd{margin-top:1rem;font-weight:800;color:var(--ink2)}
 .cd strong{color:var(--lilac);font-weight:1000}
+.who{margin-top:1.3rem;padding:1rem 1.1rem 1.1rem;border-radius:16px;background:#f6f1ff;box-shadow:inset 0 0 0 1.5px rgba(108,76,194,.16)}
+.who-t{font-weight:1000;font-size:1.02rem}
+.step{display:grid;grid-template-columns:1fr 44px 2.6rem 44px;align-items:center;gap:.35rem;margin-top:.6rem;text-align:left}
+.step-l{font-weight:900;font-size:1.05rem;color:var(--ink2)}
+.step-b{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;font:1000 1.4rem/1 var(--sans);
+  color:var(--lilac);background:#fff;box-shadow:inset 0 0 0 2px rgba(108,76,194,.3);transition:transform 160ms var(--ease-out),opacity 160ms ease-out}
+.step-b:active{transform:scale(.94)}
+.step-b:disabled{opacity:.35;cursor:default;transform:none}
+.step-n{text-align:center;font-weight:1000;font-size:1.45rem;font-variant-numeric:tabular-nums}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.2rem}
 .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:0 1rem;border:0;border-radius:14px;cursor:pointer;
   font:900 1rem/1.1 var(--sans);text-decoration:none;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 2px rgba(108,76,194,.3);transition:transform 160ms var(--ease-out)}
@@ -210,21 +219,31 @@ h2 svg{width:30px;height:30px;--petal:#c4b0f2;--heart:#fbe6ad}
       <p class="invite">e convida você para comemorar com ela</p>
 
       <div class="ticket">
-        <div><span class="k">Quando</span><span class="v">Quinta,<small>7 de janeiro</small></span></div>
+        <div><span class="k">Quando</span><span class="v">Quarta,<small>6 de janeiro</small></span></div>
         <div><span class="k">Horário</span><span class="v">19h30</span></div>
         <div class="full"><span class="k">Onde</span><span class="v">D’talia Pizzaria<small>102 Norte · Palmas-TO</small></span></div>
       </div>
       <p class="cd" id="countdown" hidden></p>
+      <div class="who" role="group" aria-labelledby="who-t">
+        <p class="who-t" id="who-t">Quantas pessoas vão?</p>
+        <div class="step" data-campo="adultos" data-min="0">
+          <span class="step-l" id="l-adultos">Adultos</span>
+          <button type="button" class="step-b" data-d="-1" aria-label="Um adulto a menos">−</button>
+          <output class="step-n" aria-labelledby="l-adultos" aria-live="polite">1</output>
+          <button type="button" class="step-b" data-d="1" aria-label="Um adulto a mais">+</button>
+        </div>
+        <div class="step" data-campo="criancas" data-min="0">
+          <span class="step-l" id="l-criancas">Crianças</span>
+          <button type="button" class="step-b" data-d="-1" aria-label="Uma criança a menos">−</button>
+          <output class="step-n" aria-labelledby="l-criancas" aria-live="polite">1</output>
+          <button type="button" class="step-b" data-d="1" aria-label="Uma criança a mais">+</button>
+        </div>
+      </div>
       <div class="actions">
         <a class="btn primary tap js-rsvp" href="https://wa.me/5563992269183" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg>Confirmar presença</a>
         <button class="btn" type="button" id="add-cal"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Agenda</button>
         <a class="btn tap" href="https://www.google.com/maps/place/pizzaria+ditalia+palmas/data=!4m2!3m1!1s0x9324cbe26c48866f:0x626a4e6a84b74327" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Mapa</a>
       </div>
-
-      <section class="sec" aria-labelledby="h-festa">
-        <h2 id="h-festa"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flor"/></svg>Na festa</h2>
-        <p>Teremos pizzas, suco de laranja, refrigerantes e acesso ao parquinho, tudo oferecido pela família da aniversariante.</p>
-      </section>
 
       <section class="sec" aria-labelledby="h-presentes">
         <h2 id="h-presentes"><svg viewBox="0 0 100 100" aria-hidden="true" style="--petal:#f3a9d0"><use href="#flor"/></svg>Presentes</h2>
@@ -243,7 +262,7 @@ h2 svg{width:30px;height:30px;--petal:#c4b0f2;--heart:#fbe6ad}
         <p>Venha brilhar com a gente na festa da Bianca.</p>
       </footer>
     </article>
-    <p class="fine">Quinta, 7 de janeiro de 2027 · 19h30 · D’talia Pizzaria, 102 Norte</p>
+    <p class="fine">Quarta, 6 de janeiro de 2027 · 19h30 · D’talia Pizzaria, 102 Norte</p>
   </main>
 </div>
 
@@ -305,7 +324,7 @@ const PRESENTES = [
   /* --- contagem --- */
   const cd = document.getElementById("countdown");
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const dias = Math.round((new Date(2027, 0, 7) - hoje) / 864e5);
+  const dias = Math.round((new Date(2027, 0, 6) - hoje) / 864e5);
   if (dias > 1) cd.innerHTML = `Faltam <strong>${dias}</strong> dias`;
   else if (dias === 1) cd.innerHTML = `É <strong>amanhã</strong>!`;
   else if (dias === 0) cd.innerHTML = `É <strong>hoje</strong>! Te esperamos às 19h30`;
@@ -313,14 +332,39 @@ const PRESENTES = [
   cd.hidden = false;
 
   /* --- WhatsApp --- */
-  document.querySelectorAll(".js-rsvp").forEach(a => { a.href = `https://wa.me/${WHATSAPP}`; });
+  /* mensagem pronta: o convidado escolhe quantos adultos e crianças, e o texto vai preenchido */
+  const qtd = { adultos: 1, criancas: 1 };
+  const mensagem = () =>
+    `Olá! Confirmo presença no aniversário de 6 anos da Bianca Mariah, quarta-feira, 6 de janeiro, às 19h30, na D’talia Pizzaria. 🎉
+
+` +
+    `Adultos: ${qtd.adultos}
+Crianças: ${qtd.criancas}`;
+  const atualizar = () => {
+    document.querySelectorAll(".step").forEach(st => {
+      const c = st.dataset.campo, outro = c === "adultos" ? "criancas" : "adultos";
+      st.querySelector(".step-n").textContent = qtd[c];
+      /* nunca deixa o total chegar a zero */
+      st.querySelector('[data-d="-1"]').disabled = qtd[c] <= 0 || qtd[c] + qtd[outro] <= 1;
+      st.querySelector('[data-d="1"]').disabled = qtd[c] >= 20;
+    });
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
+    document.querySelectorAll(".js-rsvp").forEach(a => { a.href = url; });
+  };
+  document.querySelectorAll(".step").forEach(st => st.addEventListener("click", e => {
+    const b = e.target.closest(".step-b"); if (!b || b.disabled) return;
+    const c = st.dataset.campo;
+    qtd[c] = Math.min(20, Math.max(0, qtd[c] + +b.dataset.d));
+    atualizar();
+  }));
+  atualizar();
 
   /* --- agenda (.ics) --- */
   document.getElementById("add-cal").addEventListener("click", () => {
     const ics = [
       "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Convite Bianca//PT-BR","CALSCALE:GREGORIAN","BEGIN:VEVENT",
       "UID:festa-bianca-mariah-2027@convite","DTSTAMP:20261207T120000Z",
-      "DTSTART:20270107T223000Z","DTEND:20270108T013000Z",
+      "DTSTART:20270106T223000Z","DTEND:20270107T013000Z",
       "SUMMARY:Aniversário da Bianca Mariah (6 anos)",
       "LOCATION:D'talia Pizzaria\\, 102 Norte\\, Palmas - TO",
       "DESCRIPTION:Roupas 7 ou 8 anos · Calçados nº 31",

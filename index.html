@@ -255,7 +255,7 @@ h2{margin:0 0 .4rem;font-family:var(--script);font-weight:400;font-size:clamp(2.
 .tag{position:relative;--r:-1.2deg}
 .tag:nth-child(3n+2){--r:1.4deg}
 .tag:nth-child(3n){--r:-.4deg}
-.tag > a,.tag > .card{
+.tag > .card{
   position:relative;display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink);
   padding:1.5rem .7rem .8rem;background:var(--paper);
   clip-path:polygon(16% 0,84% 0,100% 7%,100% 100%,0 100%,0 7%);
@@ -263,30 +263,12 @@ h2{margin:0 0 .4rem;font-family:var(--script);font-weight:400;font-size:clamp(2.
   transition:transform .45s var(--ease-out);
   filter:drop-shadow(0 10px 12px rgba(42,23,72,.28));
 }
-.tag > a:hover,.tag > a:focus-visible{transform:rotate(0) translateY(-4px)}
-.tag > a:focus-visible{outline:none}
-.tag:has(> a:focus-visible)::after{content:"";position:absolute;inset:-6px;border:3px solid var(--ink);border-radius:10px;pointer-events:none}
 .tag .hole{position:absolute;top:.45rem;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--night-2);box-shadow:0 0 0 3px #e7dcfb}
 .tag .string{position:absolute;top:-1.55rem;left:50%;width:30px;height:2.1rem;margin-left:-15px;color:var(--satin-hi);pointer-events:none;z-index:2}
 .tag .photo{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#efe7fb}
 .tag .photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
-.tag a:hover .photo img{transform:scale(1.04)}
-.tag .meta{display:flex;flex-direction:column;gap:.35rem;padding:.7rem .2rem 0;flex:1}
-.tag.many{grid-column:1 / -1;justify-self:center;width:100%;max-width:560px}
-.tag.many .card{padding:2rem 1.1rem 1.2rem;clip-path:polygon(7% 0,93% 0,100% 9%,100% 100%,0 100%,0 9%)}
-.tag.many .head{display:flex;align-items:center;gap:.8rem}
-.tag.many .head svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 5px rgba(42,23,72,.3))}
-.tag.many .title{font-size:1.15rem;font-weight:900}
-.tag.many .note{margin:.4rem 0 0;font-size:.95rem;font-weight:700;color:var(--ink-soft);line-height:1.4}
-.tag.many .links{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
-.tag.many .links a{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:48px;border-radius:14px;text-decoration:none;font-weight:900;font-size:.95rem;color:var(--ink);
-  background:linear-gradient(160deg,#ffe1ee,#e4d9fb);box-shadow:inset 0 0 0 1.5px rgba(124,92,201,.28);transition:transform .25s var(--ease-out),background .25s}
-.tag.many .links a:hover{transform:translateY(-2px);background:linear-gradient(160deg,#ffd3e6,#d8c9fa)}
-.tag.many .links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.tag.many .links svg{width:14px;height:14px;color:var(--lilac-deep)}
+.tag .meta{display:flex;flex-direction:column;gap:.35rem;padding:.75rem .2rem .2rem;flex:1}
 .tag .title{font-weight:800;font-size:.98rem;line-height:1.3;text-wrap:pretty}
-.tag .go{margin-top:auto;padding-top:.35rem;display:flex;align-items:center;gap:.35rem;font-weight:900;font-size:.88rem;color:var(--lilac-deep)}
-.tag .go svg{width:16px;height:16px}
 
 /* barra final */
 .hemline{position:relative;z-index:1;width:min(calc(100% - .5rem),1120px);margin:-1rem auto 0;color:var(--lace);opacity:.8}
@@ -300,6 +282,9 @@ h2{margin:0 0 .4rem;font-family:var(--script);font-weight:400;font-size:clamp(2.
 @media (min-width:760px){
   .tier{padding-left:clamp(3rem,8vw,6rem);padding-right:clamp(3rem,8vw,6rem)}
   .tags{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+@media (max-width:759px){
+  .tag:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - .45rem)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -416,12 +401,12 @@ h2{margin:0 0 .4rem;font-family:var(--script);font-weight:400;font-size:clamp(2.
         <span class="medal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flor"/></svg><b>6</b></span>
         <span>anos</span>
       </p>
-      <p class="invite">e chama você para uma noite mágica de fadas</p>
+      <p class="invite">e convida você para comemorar com ela</p>
     </header>
   </div>
 
   <div class="sash">
-    <a class="bow-link js-rsvp" href="https://wa.me/" target="_blank" rel="noopener">
+    <a class="bow-link js-rsvp" href="https://wa.me/5563992269183" target="_blank" rel="noopener">
       <svg class="bow" viewBox="0 0 240 150" aria-hidden="true">
         <!-- pontas -->
         <path d="M112 78 86 146l20-8 10 12 10-70Z" fill="url(#satin-r)"/>
@@ -474,7 +459,7 @@ h2{margin:0 0 .4rem;font-family:var(--script);font-weight:400;font-size:clamp(2.
       <div class="in">
       <svg class="appl" viewBox="0 0 100 100" aria-hidden="true"><use href="#flor-rosa"/></svg>
       <h2 id="h-presentes">Presentes</h2>
-      <p class="gifts-intro">Sua presença já é o melhor presente. Se quiser trazer um mimo, aqui vão algumas ideias que a Bianca vai amar.</p>
+      <p class="gifts-intro">Sua presença já é o melhor presente. Se quiser trazer um mimo, fique à vontade para escolher. Vou complementar aqui com algumas ideias.</p>
       <div class="size-label" role="note" aria-label="Tamanhos: roupas 7 ou 8 anos, calçados número 31">
         <span class="k" aria-hidden="true">Roupas</span><span class="v" aria-hidden="true">7 ou 8 anos</span>
         <span class="k" aria-hidden="true">Calçados</span><span class="v" aria-hidden="true">nº 31</span>
@@ -488,36 +473,23 @@ h2{margin:0 0 .4rem;font-family:var(--script);font-weight:400;font-size:clamp(2.
 
   <footer class="finale">
     <p><span class="script">Te esperamos!</span>Venha brilhar com a gente na festa das fadas da Bianca.</p>
-    <a class="btn js-rsvp" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whats"/></svg>Confirmar presença</a>
+    <a class="btn js-rsvp" href="https://wa.me/5563992269183" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whats"/></svg>Confirmar presença</a>
     <p class="fine">Quinta, 7 de janeiro de 2027 · 19h30 · D’talia Pizzaria, 102 Norte</p>
   </footer>
 </div>
 
 <script>
 /* ===== Ajustes fáceis =====
-   WHATSAPP: número de quem recebe as confirmações, só dígitos com 55 + DDD (ex.: "5563999999999").
-   Vazio: o botão abre o WhatsApp com a mensagem pronta e o convidado escolhe o contato. */
-const WHATSAPP = "";
-const MENSAGEM = "Oi! Recebi o convite da Bianca Mariah 🧚 Confirmo presença na festa das fadas, quinta 07/01 às 19h30, na D'talia Pizzaria. Seremos ___ pessoas.";
-const FESTA = new Date("2027-01-07T19:30:00-03:00");
+   WHATSAPP: número que recebe as confirmações (55 + DDD + número, só dígitos). Abre a conversa em branco. */
+const WHATSAPP = "5563992269183";
 
-/* Lista de presentes. Para completar um item da Shopee, preencha "nome" e "foto" (ex.: "assets/presentes/shopee-1.webp"). */
+/* Lista de presentes: foto + descrição curta. Para incluir uma ideia, salve a foto em assets/presentes/ e acrescente uma linha. */
 const PRESENTES = [
-  { loja: "Shein", nome: "Vestido de princesa lilás com tule e babados", foto: "assets/presentes/shein-5.webp", link: "https://onelink.shein.com/63/6a7goen8k66u?shc=2_RFtUmTGs88c" },
-  { loja: "Shein", nome: "Conjunto blusa com laço e saia jeans com pérolas", foto: "assets/presentes/shein-2.webp", link: "https://onelink.shein.com/63/6a7qnadltmix?shc=2_RFZNfm9Xtwh" },
-  { loja: "Shein", nome: "Conjunto blusinha com laços e calça jeans", foto: "assets/presentes/shein-1.webp", link: "https://onelink.shein.com/63/6a7qriaz1p37?shc=2_RFZsPcVfhjH" },
-  { loja: "Shein", nome: "Sapatilha boneca branca com laço", foto: "assets/presentes/shein-6.webp", link: "https://onelink.shein.com/63/6a7g3eye5bm6?shc=2_RFtGgpdCTuh" },
-  { loja: "Shein", nome: "Maiô arco-íris de manga longa com proteção solar", foto: "assets/presentes/shein-4.webp", link: "https://onelink.shein.com/63/6a7gunkr4lfd?shc=2_RFtbqcyMgg3" },
-  { loja: "Shein", nome: "Quebra-cabeça Exploradores do Mundo, Xalingo, 33 peças", foto: "assets/presentes/shein-3.webp", link: "https://onelink.shein.com/63/6a7h0mn4ekpo?shc=2_RFtb9z5FdIa" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/DrwbTJGU" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/9iaPghoa" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/SVMyNN9R" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/1TnSKvav" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/75KArs3g" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/42YAVqo4" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/1dw8YJ4L" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/GPELk6zh" },
-  { loja: "Shopee", nome: "", foto: "", link: "https://br.shp.ee/5TtNW278" },
+  { nome: "Vestido de princesa", foto: "assets/presentes/shein-5.webp" },
+  { nome: "Conjunto infantil", foto: "assets/presentes/shein-2.webp" },
+  { nome: "Sapatilha com laço", foto: "assets/presentes/shein-6.webp" },
+  { nome: "Maiô com proteção solar", foto: "assets/presentes/shein-4.webp" },
+  { nome: "Quebra-cabeça", foto: "assets/presentes/shein-3.webp" },
 ];
 
 (() => {
@@ -527,32 +499,13 @@ const PRESENTES = [
   /* --- presentes --- */
   const ul = document.getElementById("tags");
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const seta = `<svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">(abre em nova aba)</span>`;
   const corda = `<svg class="string" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 34C15 22 4 18 8 8s14-6 14 2-8 6-7 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
-  const comFoto = PRESENTES.filter(p => p.foto);
-  const semFoto = PRESENTES.filter(p => !p.foto);
-  let html = comFoto.map((p, i) => `<li class="tag">${corda}
-      <a href="${esc(p.link)}" target="_blank" rel="noopener">
-        <span class="hole" aria-hidden="true"></span>
-        <div class="photo"><img src="${esc(p.foto)}" alt="" loading="${i < 4 ? "eager" : "lazy"}" decoding="async" width="640" height="853"></div>
-        <span class="meta">
-          <span class="title">${esc(p.nome)}</span>
-          <span class="go">Ver na ${esc(p.loja)}${seta}</span>
-        </span>
-      </a></li>`).join("");
-  /* itens ainda sem foto: uma etiqueta só, com um link para cada ideia, agrupados por loja */
-  const lojas = [...new Set(semFoto.map(p => p.loja))];
-  html += lojas.map((loja, k) => {
-    const itens = semFoto.filter(p => p.loja === loja);
-    return `<li class="tag many">${corda}
+  const html = PRESENTES.map((p, i) => `<li class="tag">${corda}
       <div class="card">
         <span class="hole" aria-hidden="true"></span>
-        <div class="head"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#${k % 2 ? "flor" : "flor-rosa"}"/></svg>
-          <span class="title">Mais ${itens.length} ideias na ${esc(loja)}</span></div>
-        <p class="note">Toque em uma ideia para ver o produto no app da ${esc(loja)}.</p>
-        <ol class="links">${itens.map((p, i) => `<li><a href="${esc(p.link)}" target="_blank" rel="noopener">${p.nome ? esc(p.nome) : `Ideia ${i + 1}`}${seta}</a></li>`).join("")}</ol>
-      </div></li>`;
-  }).join("");
+        <div class="photo"><img src="${esc(p.foto)}" alt="" loading="${i < 4 ? "eager" : "lazy"}" decoding="async" width="640" height="853"></div>
+        <span class="meta"><span class="title">${esc(p.nome)}</span></span>
+      </div></li>`).join("");
   ul.innerHTML = html;
 
   /* --- contagem --- */
@@ -560,7 +513,7 @@ const PRESENTES = [
   const hoje = new Date(); hoje.setHours(0,0,0,0);
   const dia = new Date(2027, 0, 7);
   const dias = Math.round((dia - hoje) / 864e5);
-  if (dias > 1) cd.innerHTML = `Faltam <strong>${dias}</strong> dias para a magia`;
+  if (dias > 1) cd.innerHTML = `Faltam <strong>${dias}</strong> dias`;
   else if (dias === 1) cd.innerHTML = `É <strong>amanhã</strong>!`;
   else if (dias === 0) cd.innerHTML = `É <strong>hoje</strong>! Te esperamos às 19h30`;
   else cd.textContent = "Obrigado por fazer parte desse dia mágico!";
@@ -584,7 +537,7 @@ const PRESENTES = [
   });
 
   /* --- WhatsApp: o laço dá um nó e solta pó de fada antes de abrir --- */
-  const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM)}`;
+  const waUrl = `https://wa.me/${WHATSAPP}`;
   document.querySelectorAll(".js-rsvp").forEach(a => {
     a.href = waUrl;
     a.addEventListener("click", e => {

@@ -21,9 +21,9 @@ Online invitation for Bianca Mariah's 6th birthday. Success: a guest knows date,
 ## Capabilities and Constraints
 
 - Party: Bianca Mariah, 6 anos. Thursday, 7 January 2027 (user wrote "07/01"; read as dd/mm), 19h30. D'talia Pizzaria, 102 Norte, Palmas-TO. Map link supplied by the user.
-- RSVP via WhatsApp button. Host phone number not yet given (open decision); until given, the button opens WhatsApp with a ready message and lets the guest choose the contact.
-- Gift list: 15 store links (6 Shein, 9 Shopee). Sizes: clothes 7 or 8 anos; shoes 31.
-- Shein items have name + photo (read from the links). Shopee pages require login and could not be read: their name and photo are open until the user sends them.
+- RSVP via WhatsApp button straight to the host's number (set in index.html), opening a blank chat: no prefilled message (user's decision).
+- Gift list: photo + short description only, no store links (user's decision). Only one outfit (conjunto) in the list. Sizes: clothes 7 or 8 anos; shoes 31.
+- More suggestions with photo and title will come from the user; the intro says the list will be complemented.
 
 ## Brand Commitments
 

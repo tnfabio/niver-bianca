@@ -24,6 +24,9 @@ Online invitation for Bianca Mariah's 6th birthday. Success: a guest knows date,
 - RSVP via WhatsApp button straight to the host's number (set in index.html), opening a blank chat: no prefilled message (user's decision).
 - Gift list: photo + short description only, no store links (user's decision). Only one outfit (conjunto) in the list. Sizes: clothes 7 or 8 anos; shoes 31.
 - More suggestions with photo and title will come from the user; the intro says the list will be complemented.
+- Gift order is shuffled on every visit, except "Tênis infantil de rodinha", which always comes first (user's decision).
+- The page does not say "festa das fadas" anywhere (user's decision); the fairy look stays only in the visuals.
+- Chosen layout (Dec 2026): "Envelope". The invite opens as a closed lilac envelope; tapping the flower seal opens the letter. The menu sentence stays, without icon chips.
 
 ## Brand Commitments
 

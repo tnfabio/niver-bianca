@@ -35,7 +35,7 @@ Online invitation for Bianca Mariah's 6th birthday. Success: a guest knows date,
 
 ## Evidence on Hand
 
-Reference photo of the dress (user-supplied, not shipped). A paper-cut illustration of Bianca (user-supplied, published with the user's permission) opens the invite as assets/bianca.webp. No other images of the child; none must be invented.
+Reference photo of the dress (user-supplied, not shipped). A paper-cut illustration of Bianca in her lilac tulle dress at the beach (user-supplied 2026-12-08, published with the user's permission) opens the invite as assets/bianca-princesa.webp; it replaced the earlier graduation-gown illustration. No other images of the child; none must be invented.
 
 Visual finish requested by the user: paper-cut / felt look like that illustration (white die-cut outlines, paper grain, layered shadows, dashed stitching), keeping the dress layout and colours.
 

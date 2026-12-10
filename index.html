@@ -248,7 +248,7 @@ h2 svg{width:30px;height:30px;--petal:#c4b0f2;--heart:#fbe6ad}
 const WHATSAPP = "5563992269183";
 
 /* Lista de presentes: foto + descrição curta. A ordem é embaralhada a cada visita;
-   itens com "primeiro: true" ficam sempre no início.
+   itens com "primeiro: true" ficam sempre no início e com "ultimo: true", sempre no fim.
    Para incluir uma ideia, salve a foto em assets/presentes/ e acrescente uma linha. */
 const PRESENTES = [
   { nome: "Vestido de princesa", foto: "assets/presentes/shein-5.webp" },
@@ -267,6 +267,9 @@ const PRESENTES = [
   { nome: "Kit squishy", foto: "assets/presentes/kit-squishy.webp" },
   { nome: "Quebra-cabeça", foto: "assets/presentes/shein-3.webp" },
   { nome: "Furadeira elétrica de brinquedo", foto: "assets/presentes/furadeira.webp" },
+  { nome: "Havaiana infantil", foto: "assets/presentes/havaiana-infantil.webp" },
+  { nome: "Brinquedos educativos", foto: "assets/presentes/brinquedos-educativos.webp" },
+  { nome: "Em aberto", foto: "assets/presentes/em-aberto.webp", ultimo: true },
 ];
 
 (() => {
@@ -274,9 +277,9 @@ const PRESENTES = [
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   /* --- presentes: fixos no início, o resto em ordem embaralhada (Fisher–Yates) --- */
-  const resto = PRESENTES.filter(p => !p.primeiro);
+  const resto = PRESENTES.filter(p => !p.primeiro && !p.ultimo);
   for (let i = resto.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [resto[i], resto[j]] = [resto[j], resto[i]]; }
-  const lista = [...PRESENTES.filter(p => p.primeiro), ...resto];
+  const lista = [...PRESENTES.filter(p => p.primeiro), ...resto, ...PRESENTES.filter(p => p.ultimo)];
   document.getElementById("presentes").innerHTML = lista.map((p, i) =>
     `<li><img src="${esc(p.foto)}" alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async" width="640" height="853"><span>${esc(p.nome)}</span></li>`).join("");
   const mouse = matchMedia("(pointer: fine)").matches;
